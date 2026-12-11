@@ -1,0 +1,241 @@
+﻿@model KhataBook.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="khata-page">
+
+    <div class="container-fluid">
+
+        <!-- Dashboard Heading -->
+        <div class="mb-5">
+            <h2 class="fw-bold mb-2">
+                <i class="bi bi-grid-1x2-fill me-2"></i>
+                KhataBook Dashboard
+            </h2>
+
+            <p class="khata-muted mb-0">
+                Overview of your business transactions
+            </p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="row g-4">
+
+            <!-- Total Customers -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card khata-card h-100">
+                    <div class="card-body p-4">
+
+                        <div class="khata-icon-box khata-icon-purple">
+                            <i class="bi bi-people-fill"></i>
+                        </div>
+
+                        <p class="khata-muted mb-2">Total Customers</p>
+
+                        <h2 class="fw-bold mb-2">
+                            @Model.TotalCustomers
+                        </h2>
+
+                        <small class="khata-muted">
+                            Registered Customers
+                        </small>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Given -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card khata-card h-100">
+                    <div class="card-body p-4">
+
+                        <div class="khata-icon-box khata-icon-red">
+                            <i class="bi bi-arrow-up-right-circle-fill"></i>
+                        </div>
+
+                        <p class="khata-muted mb-2">Total Given</p>
+
+                        <h2 class="fw-bold text-danger mb-2">
+                            Rs. @Model.TotalGiven.ToString("N2")
+                        </h2>
+
+                        <small class="khata-muted">
+                            Total Udhaar Given
+                        </small>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Received -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card khata-card h-100">
+                    <div class="card-body p-4">
+
+                        <div class="khata-icon-box khata-icon-green">
+                            <i class="bi bi-wallet-fill"></i>
+                        </div>
+
+                        <p class="khata-muted mb-2">Total Received</p>
+
+                        <h2 class="fw-bold text-success mb-2">
+                            Rs. @Model.TotalReceived.ToString("N2")
+                        </h2>
+
+                        <small class="khata-muted">
+                            Total Payments Received
+                        </small>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Outstanding Balance -->
+            <div class="col-md-6 col-xl-3">
+                <div class="card khata-card h-100">
+                    <div class="card-body p-4">
+
+                        <div class="khata-icon-box khata-icon-yellow">
+                            <i class="bi bi-exclamation-circle-fill"></i>
+                        </div>
+
+                        <p class="khata-muted mb-2">Outstanding Balance</p>
+
+                        <h2 class="fw-bold text-warning mb-2">
+                            Rs. @Model.OutstandingBalance.ToString("N2")
+                        </h2>
+
+                        <small class="khata-muted">
+                            Remaining Udhaar
+                        </small>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="mt-5">
+
+            <div class="mb-4">
+                <h4 class="fw-bold mb-2">
+                    <i class="bi bi-lightning-charge-fill me-2"></i>
+                    Quick Actions
+                </h4>
+
+                <p class="khata-muted">
+                    Manage your customers and transactions quickly.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Add Customer -->
+                <div class="col-md-6 col-xl-3">
+                    <a asp-controller="Customers"
+                       asp-action="Create"
+                       class="khata-quick-card">
+
+                        <div class="card khata-card h-100">
+                            <div class="card-body p-4">
+
+                                <div class="khata-icon-box khata-icon-purple">
+                                    <i class="bi bi-person-plus-fill"></i>
+                                </div>
+
+                                <h5 class="fw-bold">Add Customer</h5>
+
+                                <p class="mb-0">
+                                    Register a new customer.
+                                </p>
+
+                            </div>
+                        </div>
+
+                    </a>
+                </div>
+
+                <!-- View Customers -->
+                <div class="col-md-6 col-xl-3">
+                    <a asp-controller="Customers"
+                       asp-action="Index"
+                       class="khata-quick-card">
+
+                        <div class="card khata-card h-100">
+                            <div class="card-body p-4">
+
+                                <div class="khata-icon-box khata-icon-green">
+                                    <i class="bi bi-people-fill"></i>
+                                </div>
+
+                                <h5 class="fw-bold">View Customers</h5>
+
+                                <p class="mb-0">
+                                    View and manage customer records.
+                                </p>
+
+                            </div>
+                        </div>
+
+                    </a>
+                </div>
+
+                <!-- Add Transaction -->
+                <div class="col-md-6 col-xl-3">
+                    <a asp-controller="Customers"
+                       asp-action="Index"
+                       class="khata-quick-card">
+
+                        <div class="card khata-card h-100">
+                            <div class="card-body p-4">
+
+                                <div class="khata-icon-box khata-icon-red">
+                                    <i class="bi bi-cash-stack"></i>
+                                </div>
+
+                                <h5 class="fw-bold">Add Transaction</h5>
+
+                                <p class="mb-0">
+                                    Select a customer to record a transaction.
+                                </p>
+
+                            </div>
+                        </div>
+
+                    </a>
+                </div>
+
+                <!-- Customer Ledgers -->
+                <div class="col-md-6 col-xl-3">
+                    <a asp-controller="Customers"
+                       asp-action="Index"
+                       class="khata-quick-card">
+
+                        <div class="card khata-card h-100">
+                            <div class="card-body p-4">
+
+                                <div class="khata-icon-box khata-icon-yellow">
+                                    <i class="bi bi-journal-text"></i>
+                                </div>
+
+                                <h5 class="fw-bold">Customer Ledgers</h5>
+
+                                <p class="mb-0">
+                                    Select a customer to view their ledger.
+                                </p>
+
+                            </div>
+                        </div>
+
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

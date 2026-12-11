@@ -1,0 +1,196 @@
+﻿@model KhataBook.ViewModels.CreateTransactionViewModel
+
+@{
+    ViewData["Title"] = "Add Transaction";
+}
+
+<div class="khata-page">
+
+    <div class="container-fluid">
+
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+
+                <!-- Page Heading -->
+                <div class="mb-4">
+
+                    <h2 class="fw-bold mb-2">
+                        <i class="bi bi-cash-stack me-2"></i>
+                        Add Transaction
+                    </h2>
+
+                    <p class="khata-muted">
+                        Record customer udhaar or payment received.
+                    </p>
+
+                </div>
+
+                <!-- Transaction Form -->
+                <div class="card khata-card">
+
+                    <div class="card-header bg-transparent border-bottom border-secondary py-3 px-4">
+
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-receipt me-2"></i>
+                            Transaction Information
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <form asp-controller="Transactions"
+                              asp-action="Create"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <!-- Validation Summary -->
+                            <div asp-validation-summary="ModelOnly"
+                                 class="text-danger mb-3">
+                            </div>
+
+                            <!-- Customer -->
+                            <div class="mb-4">
+
+                                <label asp-for="CustomerId"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-person me-2"></i>
+                                    Select Customer
+
+                                </label>
+
+                                <select asp-for="CustomerId"
+                                        asp-items="ViewBag.Customers"
+                                        class="form-select khata-input">
+
+                                    <option value="">-- Select Customer --</option>
+
+                                </select>
+
+                                <span asp-validation-for="CustomerId"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Transaction Type -->
+                            <div class="mb-4">
+
+                                <label asp-for="TransactionType"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-arrow-left-right me-2"></i>
+                                    Transaction Type
+
+                                </label>
+
+                                <select asp-for="TransactionType"
+                                        class="form-select khata-input">
+
+                                    <option value="">-- Select Type --</option>
+
+                                    <option value="Given">
+                                        Udhaar Given (Amount Given)
+                                    </option>
+
+                                    <option value="Received">
+                                        Payment Received
+                                    </option>
+
+                                </select>
+
+                                <span asp-validation-for="TransactionType"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Amount -->
+                            <div class="mb-4">
+
+                                <label asp-for="Amount"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-currency-rupee me-2"></i>
+                                    Amount
+
+                                </label>
+
+                                <input asp-for="Amount"
+                                       type="number"
+                                       step="0.01"
+                                       min="0.01"
+                                       class="form-control khata-input"
+                                       placeholder="Enter amount" />
+
+                                <span asp-validation-for="Amount"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Transaction Date -->
+                            <div class="mb-4">
+
+                                <label asp-for="TransactionDate"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-calendar-event me-2"></i>
+                                    Transaction Date
+
+                                </label>
+
+                                <input asp-for="TransactionDate"
+                                       type="datetime-local"
+                                       class="form-control khata-input"
+                                       asp-format="{0:yyyy-MM-ddTHH:mm}" />
+
+                                <span asp-validation-for="TransactionDate"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-flex justify-content-between gap-3 pt-3">
+
+                                <a asp-controller="CustomerLedger"
+                                   asp-action="Index"
+                                   asp-route-customerId="@Model.CustomerId"
+                                   class="btn khata-btn-outline">
+
+                                    <i class="bi bi-arrow-left me-1"></i>
+                                    Cancel
+
+                                </a>
+
+                                <button type="submit"
+                                        class="btn khata-btn-primary">
+
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Save Transaction
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,150 @@
+﻿@model KhataBook.Models.Customer
+
+@{
+    ViewData["Title"] = "Add Customer";
+}
+
+<div class="khata-page">
+
+    <div class="container-fluid">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-8 col-lg-6">
+
+                <!-- Page Heading -->
+                <div class="mb-4">
+
+                    <h2 class="fw-bold mb-2">
+                        <i class="bi bi-person-plus-fill me-2"></i>
+                        Add Customer
+                    </h2>
+
+                    <p class="khata-muted">
+                        Enter the customer's information below.
+                    </p>
+
+                </div>
+
+                <!-- Customer Form Card -->
+                <div class="card khata-card">
+
+                    <div class="card-header bg-transparent border-bottom border-secondary py-3 px-4">
+
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-person-vcard me-2"></i>
+                            Customer Information
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <form asp-controller="Customers"
+                              asp-action="Create"
+                              method="post">
+
+                            <!-- Validation Summary -->
+                            <div asp-validation-summary="ModelOnly"
+                                 class="text-danger mb-3">
+                            </div>
+
+                            <!-- Customer Name -->
+                            <div class="mb-4">
+
+                                <label asp-for="Name"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-person me-2"></i>
+                                    Customer Name
+
+                                </label>
+
+                                <input asp-for="Name"
+                                       class="form-control khata-input"
+                                       placeholder="Enter customer name" />
+
+                                <span asp-validation-for="Name"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Mobile Number -->
+                            <div class="mb-4">
+
+                                <label asp-for="MobileNumber"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-telephone me-2"></i>
+                                    Mobile Number
+
+                                </label>
+
+                                <input asp-for="MobileNumber"
+                                       class="form-control khata-input"
+                                       placeholder="Enter mobile number" />
+
+                                <span asp-validation-for="MobileNumber"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Address -->
+                            <div class="mb-4">
+
+                                <label asp-for="Address"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-geo-alt me-2"></i>
+                                    Address
+
+                                </label>
+
+                                <textarea asp-for="Address"
+                                          class="form-control khata-input"
+                                          rows="3"
+                                          placeholder="Enter customer address (optional)"></textarea>
+
+                                <span asp-validation-for="Address"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Buttons -->
+                            <div class="d-flex justify-content-between gap-3 pt-3">
+
+                                <a asp-controller="Customers"
+                                   asp-action="Index"
+                                   class="btn khata-btn-outline">
+
+                                    <i class="bi bi-arrow-left me-1"></i>
+                                    Cancel
+
+                                </a>
+
+                                <button type="submit"
+                                        class="btn khata-btn-primary">
+
+                                    <i class="bi bi-check-circle me-1"></i>
+                                    Save Customer
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

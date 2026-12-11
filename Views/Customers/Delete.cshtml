@@ -1,0 +1,155 @@
+﻿@model KhataBook.Models.Customer
+
+@{
+    ViewData["Title"] = "Delete Customer";
+}
+
+<div class="khata-page">
+
+    <div class="container-fluid">
+
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+
+                <!-- Page Heading -->
+                <div class="mb-4">
+
+                    <h2 class="fw-bold text-danger mb-2">
+                        <i class="bi bi-trash3-fill me-2"></i>
+                        Delete Customer
+                    </h2>
+
+                    <p class="khata-muted">
+                        Review the customer information before deleting.
+                    </p>
+
+                </div>
+
+                <!-- Confirmation Card -->
+                <div class="card khata-card">
+
+                    <div class="card-header bg-transparent border-bottom border-secondary py-3 px-4">
+
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+                            Confirm Deletion
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <!-- Warning -->
+                        <div class="alert alert-warning">
+
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                            <strong>Are you sure?</strong>
+
+                            <p class="mb-0 mt-2">
+                                You are about to delete this customer.
+                                This action cannot be undone.
+                            </p>
+
+                        </div>
+
+                        <!-- Customer Information -->
+                        <div class="mb-4">
+
+                            <label class="khata-muted small mb-1">
+                                Customer ID
+                            </label>
+
+                            <h6 class="fw-bold text-white">
+                                #@Model.CustomerId
+                            </h6>
+
+                        </div>
+
+                        <hr class="border-secondary" />
+
+                        <div class="mb-4">
+
+                            <label class="khata-muted small mb-1">
+                                Customer Name
+                            </label>
+
+                            <h6 class="fw-bold text-white">
+                                <i class="bi bi-person me-2"></i>
+                                @Model.Name
+                            </h6>
+
+                        </div>
+
+                        <hr class="border-secondary" />
+
+                        <div class="mb-4">
+
+                            <label class="khata-muted small mb-1">
+                                Mobile Number
+                            </label>
+
+                            <h6 class="fw-bold text-white">
+                                <i class="bi bi-telephone me-2"></i>
+                                @Model.MobileNumber
+                            </h6>
+
+                        </div>
+
+                        <hr class="border-secondary" />
+
+                        <div class="mb-4">
+
+                            <label class="khata-muted small mb-1">
+                                Address
+                            </label>
+
+                            <h6 class="fw-bold text-white">
+                                <i class="bi bi-geo-alt me-2"></i>
+
+                                @(string.IsNullOrWhiteSpace(Model.Address)
+                                    ? "Address not provided"
+                                    : Model.Address)
+                            </h6>
+
+                        </div>
+
+                        <!-- Delete Form -->
+                        <form asp-controller="Customers"
+                              asp-action="Delete"
+                              asp-route-id="@Model.CustomerId"
+                              method="post">
+
+                            <div class="d-flex justify-content-between gap-3 pt-3">
+
+                                <a asp-controller="Customers"
+                                   asp-action="Index"
+                                   class="btn khata-btn-outline">
+
+                                    <i class="bi bi-arrow-left me-1"></i>
+                                    Cancel
+
+                                </a>
+
+                                <button type="submit"
+                                        class="btn btn-danger">
+
+                                    <i class="bi bi-trash3 me-1"></i>
+                                    Delete Customer
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

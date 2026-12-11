@@ -1,0 +1,162 @@
+﻿@model KhataBook.Models.KhataTransaction
+
+@{
+    ViewData["Title"] = "Delete Transaction";
+}
+
+<div class="khata-page">
+
+    <div class="container-fluid">
+
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+
+                <!-- Page Heading -->
+                <div class="mb-4">
+
+                    <h2 class="fw-bold text-danger mb-2">
+                        <i class="bi bi-trash3-fill me-2"></i>
+                        Delete Transaction
+                    </h2>
+
+                    <p class="khata-muted">
+                        Review transaction information before deleting.
+                    </p>
+
+                </div>
+
+                <!-- Confirmation Card -->
+                <div class="card khata-card">
+
+                    <div class="card-header bg-transparent border-bottom border-secondary py-3 px-4">
+
+                        <h5 class="fw-bold mb-0">
+                            <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>
+                            Confirm Deletion
+                        </h5>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <!-- Warning -->
+                        <div class="alert alert-warning">
+
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                            <strong>Are you sure?</strong>
+
+                            <p class="mb-0 mt-2">
+                                You are about to delete this transaction.
+                                This action cannot be undone.
+                            </p>
+
+                        </div>
+
+                        <!-- Transaction Information -->
+                        <div class="table-responsive">
+
+                            <table class="table khata-table align-middle">
+
+                                <tbody>
+
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <td>
+                                            #@Model.TransactionId
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Customer ID</th>
+                                        <td>
+                                            #@Model.CustomerId
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Transaction Type</th>
+                                        <td>
+
+                                            @if (Model.GivenAmount > 0)
+                                            {
+                                                <span class="badge bg-danger">
+                                                    Udhaar Given
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-success">
+                                                    Payment Received
+                                                </span>
+                                            }
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Amount</th>
+                                        <td class="fw-bold text-white">
+
+                                            Rs. @(Model.GivenAmount > 0
+                                                                                            ? Model.GivenAmount.ToString("N2")
+                                                                                            : Model.ReceivedAmount.ToString("N2"))
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <th>Date</th>
+                                        <td>
+                                            @Model.TransactionDate.ToString("dd MMM yyyy hh:mm tt")
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <!-- Delete Form -->
+                        <form asp-controller="Transactions"
+                              asp-action="DeleteConfirmed"
+                              asp-route-id="@Model.TransactionId"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <div class="d-flex justify-content-between gap-3 pt-3">
+
+                                <a asp-controller="CustomerLedger"
+                                   asp-action="Index"
+                                   asp-route-customerId="@Model.CustomerId"
+                                   class="btn khata-btn-outline">
+
+                                    <i class="bi bi-arrow-left me-1"></i>
+                                    Cancel
+
+                                </a>
+
+                                <button type="submit"
+                                        class="btn btn-danger">
+
+                                    <i class="bi bi-trash3 me-1"></i>
+                                    Confirm Delete
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>

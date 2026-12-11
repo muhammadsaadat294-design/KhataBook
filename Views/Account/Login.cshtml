@@ -1,0 +1,159 @@
+﻿@model KhataBook.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Admin Login";
+}
+
+<div class="khata-page min-vh-100 d-flex align-items-center justify-content-center">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+
+                <div class="card khata-card border-0">
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <!-- Logo and Heading -->
+                        <div class="text-center mb-4">
+
+                            <div class="khata-icon-box khata-icon-purple mx-auto mb-3"
+                                 style="width: 70px; height: 70px; font-size: 32px;">
+
+                                <i class="bi bi-wallet2"></i>
+
+                            </div>
+
+                            <h2 class="fw-bold mb-2">
+                                KhataBook
+                            </h2>
+
+                            <h5 class="khata-muted mt-2">
+                                Admin Login
+                            </h5>
+
+                            <p class="khata-muted small mb-0">
+                                Login to manage your KhataBook account.
+                            </p>
+
+                        </div>
+
+                        <hr class="border-secondary mb-4" />
+
+                        <!-- Login Form -->
+                        <form asp-controller="Account"
+                              asp-action="Login"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden"
+                                   name="returnUrl"
+                                   value="@ViewBag.ReturnUrl" />
+
+                            <!-- Validation Summary -->
+                            <div asp-validation-summary="ModelOnly"
+                                 class="text-danger mb-3">
+                            </div>
+
+                            <!-- Username -->
+                            <div class="mb-4">
+
+                                <label asp-for="Username"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-person me-2"></i>
+                                    Username
+
+                                </label>
+
+                                <input asp-for="Username"
+                                       class="form-control khata-input"
+                                       placeholder="Enter your username"
+                                       autocomplete="username" />
+
+                                <span asp-validation-for="Username"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-4">
+
+                                <label asp-for="Password"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-lock me-2"></i>
+                                    Password
+
+                                </label>
+
+                                <input asp-for="Password"
+                                       class="form-control khata-input"
+                                       placeholder="Enter your password"
+                                       autocomplete="current-password" />
+
+                                <span asp-validation-for="Password"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Remember Me -->
+                            <div class="form-check mb-4">
+
+                                <input asp-for="RememberMe"
+                                       class="form-check-input" />
+
+                                <label asp-for="RememberMe"
+                                       class="form-check-label khata-muted">
+
+                                    Remember Me
+
+                                </label>
+
+                            </div>
+
+                            <!-- Login Button -->
+                            <button type="submit"
+                                    class="btn khata-btn-primary w-100 py-2">
+
+                                <i class="bi bi-box-arrow-in-right me-2"></i>
+                                Login to KhataBook
+
+                            </button>
+
+                        </form>
+
+                        <!-- Footer -->
+                        <div class="text-center mt-4">
+
+                            <small class="khata-muted">
+                                <i class="bi bi-shield-lock me-1"></i>
+                                Secure Admin Access
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="text-center khata-muted small mt-4">
+                    KhataBook &copy; @DateTime.Now.Year
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

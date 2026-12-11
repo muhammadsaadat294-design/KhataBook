@@ -1,0 +1,346 @@
+﻿@model KhataBook.ViewModels.CustomerLedgerViewModel
+
+@{
+    ViewData["Title"] = "Customer Ledger";
+}
+
+<div class="khata-page">
+
+    <div class="container-fluid">
+
+        <!-- Page Header -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+                <h2 class="fw-bold mb-2">
+                    <i class="bi bi-journal-text me-2"></i>
+                    Customer Ledger
+                </h2>
+
+                <p class="khata-muted mb-0">
+                    Complete customer transaction history
+                </p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2">
+
+                <a asp-controller="Customers"
+                   asp-action="Index"
+                   class="btn khata-btn-outline">
+
+                    <i class="bi bi-arrow-left me-1"></i>
+                    Back to Customers
+
+                </a>
+
+                <a asp-controller="Transactions"
+                   asp-action="Create"
+                   asp-route-customerId="@Model.Customer.CustomerId"
+                   class="btn khata-btn-primary">
+
+                    <i class="bi bi-plus-circle me-1"></i>
+                    Add Transaction
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Customer Information -->
+        <div class="card khata-card mb-4">
+
+            <div class="card-header bg-transparent border-bottom border-secondary py-3 px-4">
+
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-person-vcard me-2"></i>
+                    Customer Information
+                </h5>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <div class="row">
+
+                    <!-- Customer Name -->
+                    <div class="col-md-4 mb-3">
+
+                        <label class="khata-muted small mb-2">
+                            Customer Name
+                        </label>
+
+                        <h5 class="fw-bold text-white mb-0">
+                            <i class="bi bi-person-circle me-2"></i>
+                            @Model.Customer.Name
+                        </h5>
+
+                    </div>
+
+                    <!-- Mobile Number -->
+                    <div class="col-md-4 mb-3">
+
+                        <label class="khata-muted small mb-2">
+                            Mobile Number
+                        </label>
+
+                        <h6 class="fw-semibold text-white mb-0">
+                            <i class="bi bi-telephone me-2"></i>
+                            @Model.Customer.MobileNumber
+                        </h6>
+
+                    </div>
+
+                    <!-- Address -->
+                    <div class="col-md-4 mb-3">
+
+                        <label class="khata-muted small mb-2">
+                            Address
+                        </label>
+
+                        <h6 class="fw-semibold text-white mb-0">
+                            <i class="bi bi-geo-alt me-2"></i>
+
+                            @(string.IsNullOrWhiteSpace(Model.Customer.Address)
+                                ? "Not provided"
+                                : Model.Customer.Address)
+                        </h6>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Financial Summary -->
+        <div class="row g-4 mb-4">
+
+            <!-- Total Given -->
+            <div class="col-md-4">
+
+                <div class="card khata-card h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="khata-icon-box khata-icon-red">
+                            <i class="bi bi-arrow-up-right-circle-fill"></i>
+                        </div>
+
+                        <p class="khata-muted mb-2">
+                            Total Given
+                        </p>
+
+                        <h3 class="fw-bold text-danger mb-2">
+                            Rs. @Model.TotalGiven.ToString("N2")
+                        </h3>
+
+                        <small class="khata-muted">
+                            Total udhaar given
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Total Received -->
+            <div class="col-md-4">
+
+                <div class="card khata-card h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="khata-icon-box khata-icon-green">
+                            <i class="bi bi-wallet-fill"></i>
+                        </div>
+
+                        <p class="khata-muted mb-2">
+                            Total Received
+                        </p>
+
+                        <h3 class="fw-bold text-success mb-2">
+                            Rs. @Model.TotalReceived.ToString("N2")
+                        </h3>
+
+                        <small class="khata-muted">
+                            Total payment received
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Remaining Balance -->
+            <div class="col-md-4">
+
+                <div class="card khata-card h-100">
+
+                    <div class="card-body p-4">
+
+                        <div class="khata-icon-box khata-icon-purple">
+                            <i class="bi bi-calculator-fill"></i>
+                        </div>
+
+                        <p class="khata-muted mb-2">
+                            Remaining Balance
+                        </p>
+
+                        <h3 class="fw-bold mb-2" style="color: #a99fff;">
+                            Rs. @Model.Balance.ToString("N2")
+                        </h3>
+
+                        <small class="khata-muted">
+                            Current customer balance
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Transaction History -->
+        <div class="card khata-card">
+
+            <div class="card-header bg-transparent border-bottom border-secondary py-3 px-4">
+
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Transaction History
+                </h5>
+
+            </div>
+
+            <div class="card-body p-0">
+
+                @if (Model.Transactions.Any())
+                {
+                    <div class="table-responsive">
+
+                        <table class="table khata-table align-middle">
+
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Date</th>
+                                    <th>Given Amount</th>
+                                    <th>Received Amount</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var transaction in Model.Transactions)
+                                {
+                                    <tr>
+
+                                        <!-- Transaction ID -->
+                                        <td class="fw-semibold">
+                                            #@transaction.TransactionId
+                                        </td>
+
+                                        <!-- Date -->
+                                        <td>
+                                            <i class="bi bi-calendar3 me-2 khata-muted"></i>
+
+                                            @transaction.TransactionDate.ToString("dd MMM yyyy hh:mm tt")
+                                        </td>
+
+                                        <!-- Given Amount -->
+                                        <td class="text-danger fw-semibold">
+
+                                            @if (transaction.GivenAmount > 0)
+                                            {
+                                                <span>
+                                                    Rs. @transaction.GivenAmount.ToString("N2")
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span>-</span>
+                                            }
+
+                                        </td>
+
+                                        <!-- Received Amount -->
+                                        <td class="text-success fw-semibold">
+
+                                            @if (transaction.ReceivedAmount > 0)
+                                            {
+                                                <span>
+                                                    Rs. @transaction.ReceivedAmount.ToString("N2")
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span>-</span>
+                                            }
+
+                                        </td>
+
+                                        <!-- Action -->
+                                        <td>
+
+                                            <a asp-controller="Transactions"
+                                               asp-action="Delete"
+                                               asp-route-id="@transaction.TransactionId"
+                                               class="btn btn-sm btn-outline-danger">
+
+                                                <i class="bi bi-trash me-1"></i>
+                                                Delete
+
+                                            </a>
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="khata-empty">
+
+                        <i class="bi bi-receipt display-4 d-block mb-3"></i>
+
+                        <h5 class="text-white">
+                            No transactions found
+                        </h5>
+
+                        <p class="khata-muted mb-3">
+                            This customer does not have any transaction history yet.
+                        </p>
+
+                        <a asp-controller="Transactions"
+                           asp-action="Create"
+                           asp-route-customerId="@Model.Customer.CustomerId"
+                           class="btn khata-btn-primary">
+
+                            <i class="bi bi-plus-circle me-1"></i>
+                            Add First Transaction
+
+                        </a>
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

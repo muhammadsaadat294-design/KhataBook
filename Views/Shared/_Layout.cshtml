@@ -1,0 +1,356 @@
+﻿@{
+    ViewData["Title"] = ViewData["Title"] ?? "KhataBook";
+
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - KhataBook</title>
+
+    <script type="importmap"></script>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/KhataBook.styles.css"
+          asp-append-version="true" />
+
+    <style>
+
+            /* Main Navbar */
+            .khata-navbar {
+                background: linear-gradient(110deg, #29234f, #252342, #151c2a);
+                min-height: 76px;
+                padding: 10px 0;
+                box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+            }
+
+            /* Brand */
+            .khata-brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                color: #ffffff !important;
+                font-size: 23px;
+                font-weight: 800;
+                letter-spacing: 0.3px;
+                text-decoration: none;
+            }
+
+                .khata-brand:hover {
+                    color: #ffffff !important;
+                }
+
+            .brand-icon {
+                width: 43px;
+                height: 43px;
+                border-radius: 13px;
+                background: linear-gradient(135deg, #7167f5, #4f46e5);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-size: 22px;
+                font-weight: 800;
+                box-shadow: 0 3px 10px rgba(79, 70, 229, 0.35);
+            }
+
+            .brand-subtitle {
+                display: block;
+                font-size: 12px;
+                font-weight: 400;
+                color: #c2bfd8;
+                margin-top: -3px;
+                letter-spacing: 0;
+            }
+
+            /* Navigation Links */
+            .khata-nav-link {
+                color: #e4e2f0 !important;
+                font-size: 15px;
+                font-weight: 600;
+                padding: 11px 17px !important;
+                border-radius: 10px;
+                margin: 0 4px;
+                transition: all 0.2s ease;
+            }
+
+                .khata-nav-link:hover {
+                    color: #ffffff !important;
+                    background: rgba(255, 255, 255, 0.10);
+                }
+
+                /* Active Navigation Link */
+                .khata-nav-link.active {
+                    color: #ffffff !important;
+                    background: linear-gradient(135deg, #6259e8, #5146d9);
+                    box-shadow: 0 3px 10px rgba(81, 70, 217, 0.3);
+                }
+
+                .khata-nav-link i {
+                    margin-right: 7px;
+                    font-size: 16px;
+                }
+
+            /* Welcome Username */
+            .navbar-welcome {
+                color: #e4e2f0;
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+                .navbar-welcome i {
+                    font-size: 18px;
+                    margin-right: 6px;
+                }
+
+            /* Logout Button */
+            .khata-logout {
+                color: #ffffff;
+                border: 1px solid rgba(255, 255, 255, 0.35);
+                border-radius: 9px;
+                padding: 8px 15px;
+                font-size: 14px;
+                font-weight: 600;
+                background: rgba(255, 255, 255, 0.06);
+                transition: all 0.2s ease;
+            }
+
+                .khata-logout:hover {
+                    background: #dc3545;
+                    border-color: #dc3545;
+                    color: #ffffff;
+                }
+
+            /* Login Link */
+            .khata-login {
+                color: white !important;
+                font-weight: 600;
+                padding: 10px 18px !important;
+                border-radius: 9px;
+            }
+
+                .khata-login:hover {
+                    background: rgba(255, 255, 255, 0.12);
+                }
+
+            /* Mobile Navbar */
+            .khata-navbar .navbar-toggler {
+                border-color: rgba(255, 255, 255, 0.4);
+            }
+
+            .khata-navbar .navbar-toggler-icon {
+                filter: brightness(0) invert(1);
+            }
+
+            @@media (max-width: 991px) {
+
+                .khata-navbar .navbar-collapse {
+                    padding-top: 15px;
+                }
+
+                .khata-nav-link {
+                    margin: 3px 0;
+                }
+
+                .navbar-welcome {
+                    display: block;
+                    padding: 12px 5px;
+                }
+
+                .khata-logout {
+                    margin-top: 5px;
+                }
+            }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg khata-navbar">
+
+            <div class="container-fluid px-4">
+
+                <!-- Brand -->
+                <a class="khata-brand"
+                   asp-controller="Dashboard"
+                   asp-action="Index">
+
+                    <span class="brand-icon">
+                        K
+                    </span>
+
+                    <span>
+                        KhataBook
+                        <small class="brand-subtitle">
+                            Business Management
+                        </small>
+                    </span>
+
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="mainNavbar">
+
+                    <!-- Left Navigation -->
+                    <ul class="navbar-nav me-auto ms-lg-4 mb-2 mb-lg-0">
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+
+                                <a class="nav-link khata-nav-link @(currentController == "Dashboard" ? "active" : "")"
+                                   asp-controller="Dashboard"
+                                   asp-action="Index"
+                                   aria-current="@(currentController == "Dashboard" ? "page" : null)">
+
+                                    <i class="bi bi-grid-1x2-fill"></i>
+                                    Dashboard
+
+                                </a>
+
+                            </li>
+
+                            <li class="nav-item">
+
+                                <a class="nav-link khata-nav-link @(currentController == "Customers" ? "active" : "")"
+                                   asp-controller="Customers"
+                                   asp-action="Index"
+                                   aria-current="@(currentController == "Customers" ? "page" : null)">
+
+                                    <i class="bi bi-people-fill"></i>
+                                    Customers
+
+                                </a>
+
+                            </li>
+                        }
+
+                    </ul>
+
+                    <!-- Right Navigation -->
+                    <ul class="navbar-nav align-items-lg-center">
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item me-lg-3">
+
+                                <span class="navbar-welcome">
+
+                                    <i class="bi bi-person-circle"></i>
+
+                                    Welcome, @User.Identity.Name
+
+                                </span>
+
+                            </li>
+
+                            <li class="nav-item">
+
+                                <form asp-controller="Account"
+                                      asp-action="Logout"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <button type="submit"
+                                            class="btn khata-logout">
+
+                                        <i class="bi bi-box-arrow-right me-1"></i>
+                                        Logout
+
+                                    </button>
+
+                                </form>
+
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+
+                                <a class="nav-link khata-login"
+                                   asp-controller="Account"
+                                   asp-action="Login">
+
+                                    <i class="bi bi-box-arrow-in-right me-1"></i>
+                                    Login
+
+                                </a>
+
+                            </li>
+                        }
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <div class="container-fluid px-4">
+
+        <main role="main" class="pb-3">
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+    <footer class="border-top footer text-muted">
+
+        <div class="container-fluid px-4">
+            &copy; 2026 - KhataBook
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

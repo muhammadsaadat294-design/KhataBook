@@ -1,0 +1,285 @@
+﻿@model List<KhataBook.Models.Customer>
+
+@{
+    ViewData["Title"] = "Customers";
+}
+
+<div class="khata-page">
+
+    <div class="container-fluid">
+
+        <!-- Page Heading -->
+        <div class="d-flex justify-content-between khata-page-header align-items-center mb-4">
+
+            <div>
+                <h2 class="fw-bold mb-2">
+                    <i class="bi bi-people-fill me-2"></i>
+                    Customers
+                </h2>
+
+                <p class="khata-muted mb-0">
+                    Manage your shop customers
+                </p>
+            </div>
+
+            <a asp-controller="Customers"
+               asp-action="Create"
+               class="btn khata-btn-primary">
+
+                <i class="bi bi-plus-lg me-1"></i>
+                Add Customer
+
+            </a>
+
+        </div>
+
+        <!-- Success Message -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show">
+                @TempData["Success"]
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+            </div>
+        }
+
+        <!-- Error Message -->
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show">
+                @TempData["Error"]
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+            </div>
+        }
+
+        <!-- Customer Search -->
+        <div class="card khata-card mb-4">
+
+            <div class="card-body p-4">
+
+                <form asp-controller="Customers"
+                      asp-action="Index"
+                      method="get">
+
+                    <div class="row g-3 align-items-center">
+
+                        <div class="col-md-9">
+
+                            <div class="input-group">
+
+                                <span class="input-group-text khata-input">
+                                    <i class="bi bi-search"></i>
+                                </span>
+
+                                <input type="text"
+                                       name="searchTerm"
+                                       value="@ViewData["SearchTerm"]"
+                                       class="form-control khata-input"
+                                       placeholder="Search by customer name or mobile number..." />
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-md-3 d-flex gap-2">
+
+                            <button type="submit"
+                                    class="btn khata-btn-primary flex-grow-1">
+
+                                <i class="bi bi-search me-1"></i>
+                                Search
+
+                            </button>
+
+                            <a asp-controller="Customers"
+                               asp-action="Index"
+                               class="btn khata-btn-outline">
+
+                                Clear
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- Customer Table -->
+        <div class="card khata-card">
+
+            <div class="card-header bg-transparent border-bottom border-secondary py-3 px-4">
+
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-table me-2"></i>
+                    Customer List
+                </h5>
+
+            </div>
+
+            <div class="card-body p-0">
+
+                @if (Model != null && Model.Any())
+                {
+                    <div class="table-responsive">
+
+                        <table class="table khata-table customer-table align-middle mb-0">
+
+                            <colgroup>
+                                <col style="width: 6%;" />
+                                <col style="width: 17%;" />
+                                <col style="width: 17%;" />
+                                <col style="width: 17%;" />
+                                <col style="width: 43%;" />
+                            </colgroup>
+
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Name</th>
+                                    <th>Mobile Number</th>
+                                    <th>Address</th>
+                                    <th class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                @foreach (var customer in Model)
+                                {
+                                    <tr>
+
+                                        <td>
+                                            @customer.CustomerId
+                                        </td>
+
+                                        <td>
+                                            <span class="khata-customer-name">
+                                                <i class="bi bi-person-circle me-1"></i>
+                                                @customer.Name
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <i class="bi bi-telephone me-1 khata-muted"></i>
+                                            @customer.MobileNumber
+                                        </td>
+
+                                        <td>
+                                            @(string.IsNullOrWhiteSpace(customer.Address)
+                                                ? "Not provided"
+                                                : customer.Address)
+                                        </td>
+
+                                        <td class="text-end">
+
+                                            <div class="customer-actions">
+
+                                                <a asp-controller="Customers"
+                                                   asp-action="Details"
+                                                   asp-route-id="@customer.CustomerId"
+                                                   class="btn khata-action-btn khata-action-info">
+
+                                                    <i class="bi bi-eye"></i>
+                                                    Details
+
+                                                </a>
+
+                                                <a asp-controller="Customers"
+                                                   asp-action="Edit"
+                                                   asp-route-id="@customer.CustomerId"
+                                                   class="btn khata-action-btn khata-action-warning">
+
+                                                    <i class="bi bi-pencil-square"></i>
+                                                    Edit
+
+                                                </a>
+
+                                                <a asp-controller="Customers"
+                                                   asp-action="Delete"
+                                                   asp-route-id="@customer.CustomerId"
+                                                   class="btn khata-action-btn khata-action-danger">
+
+                                                    <i class="bi bi-trash"></i>
+                                                    Delete
+
+                                                </a>
+
+                                                <a asp-controller="CustomerLedger"
+                                                   asp-action="Index"
+                                                   asp-route-customerId="@customer.CustomerId"
+                                                   class="btn khata-action-btn khata-action-success">
+
+                                                    <i class="bi bi-journal-text"></i>
+                                                    Ledger
+
+                                                </a>
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="khata-empty">
+
+                        <i class="bi bi-people display-4 d-block mb-3"></i>
+
+                        <h5 class="text-white">
+
+                            @(!string.IsNullOrWhiteSpace(ViewData["SearchTerm"]?.ToString())
+                                ? "No matching customers found"
+                                : "No customers found")
+
+                        </h5>
+
+                        <p class="khata-muted">
+
+                            @(!string.IsNullOrWhiteSpace(ViewData["SearchTerm"]?.ToString())
+                                ? "Try another name or mobile number."
+                                : "Start by adding your first customer.")
+
+                        </p>
+
+                        @if (string.IsNullOrWhiteSpace(ViewData["SearchTerm"]?.ToString()))
+                        {
+                            <a asp-controller="Customers"
+                               asp-action="Create"
+                               class="btn khata-btn-primary">
+
+                                <i class="bi bi-plus-lg me-1"></i>
+                                Add First Customer
+
+                            </a>
+                        }
+
+                    </div>
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

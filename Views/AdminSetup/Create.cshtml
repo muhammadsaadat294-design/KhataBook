@@ -1,0 +1,162 @@
+﻿@model KhataBook.ViewModels.AdminSetupViewModel
+
+@{
+    ViewData["Title"] = "Admin Setup";
+}
+
+<div class="khata-page min-vh-100 d-flex align-items-center justify-content-center">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-12 col-sm-10 col-md-7 col-lg-5 col-xl-4">
+
+                <div class="card khata-card border-0">
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <!-- Heading -->
+                        <div class="text-center mb-4">
+
+                            <div class="khata-icon-box khata-icon-purple mx-auto mb-3"
+                                 style="width: 70px; height: 70px; font-size: 32px;">
+
+                                <i class="bi bi-person-plus-fill"></i>
+
+                            </div>
+
+                            <h2 class="fw-bold mb-2">
+                                KhataBook
+                            </h2>
+
+                            <h5 class="khata-muted mt-2">
+                                Create Admin Account
+                            </h5>
+
+                            <p class="khata-muted small mb-0">
+                                Set up your shopkeeper administrator account.
+                            </p>
+
+                        </div>
+
+                        <hr class="border-secondary mb-4" />
+
+                        <!-- Admin Setup Form -->
+                        <form asp-controller="AdminSetup"
+                              asp-action="Create"
+                              method="post">
+
+                            @Html.AntiForgeryToken()
+
+                            <!-- Validation Summary -->
+                            <div asp-validation-summary="ModelOnly"
+                                 class="text-danger mb-3">
+                            </div>
+
+                            <!-- Username -->
+                            <div class="mb-4">
+
+                                <label asp-for="Username"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-person me-2"></i>
+                                    Username
+
+                                </label>
+
+                                <input asp-for="Username"
+                                       class="form-control khata-input"
+                                       placeholder="Enter username"
+                                       autocomplete="username" />
+
+                                <span asp-validation-for="Username"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Password -->
+                            <div class="mb-4">
+
+                                <label asp-for="Password"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-lock me-2"></i>
+                                    Password
+
+                                </label>
+
+                                <input asp-for="Password"
+                                       class="form-control khata-input"
+                                       placeholder="Enter password"
+                                       autocomplete="new-password" />
+
+                                <span asp-validation-for="Password"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="mb-4">
+
+                                <label asp-for="ConfirmPassword"
+                                       class="form-label fw-semibold text-white">
+
+                                    <i class="bi bi-shield-lock me-2"></i>
+                                    Confirm Password
+
+                                </label>
+
+                                <input asp-for="ConfirmPassword"
+                                       class="form-control khata-input"
+                                       placeholder="Confirm password"
+                                       autocomplete="new-password" />
+
+                                <span asp-validation-for="ConfirmPassword"
+                                      class="text-danger small">
+                                </span>
+
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit"
+                                    class="btn khata-btn-primary w-100 py-2">
+
+                                <i class="bi bi-person-check me-2"></i>
+                                Create Admin Account
+
+                            </button>
+
+                        </form>
+
+                        <!-- Footer -->
+                        <div class="text-center mt-4">
+
+                            <small class="khata-muted">
+                                <i class="bi bi-shield-lock me-1"></i>
+                                Secure Administrator Setup
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="text-center khata-muted small mt-4">
+                    KhataBook &copy; @DateTime.Now.Year
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
